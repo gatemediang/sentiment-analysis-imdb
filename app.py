@@ -44,7 +44,212 @@ from transformers import pipeline
 st.set_page_config(
     page_title="Movie Review Sentiment Analyzer",
     page_icon="🎬",
-    layout="centered",
+    layout="wide",
+)
+
+st.markdown(
+    """
+    <style>
+    [data-testid="stAppViewContainer"] {
+        background:
+            radial-gradient(ellipse at 75% 0%, rgba(52, 86, 157, 0.24), transparent 38%),
+            #0b1428;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    [data-testid="stSidebar"] {
+        background: #101d36;
+        border-right: 1px solid rgba(133, 163, 216, 0.16);
+    }
+
+    .block-container {
+        max-width: 1160px;
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+    }
+
+    h1, h2, h3 {
+        color: #f3f6ff;
+        letter-spacing: -0.035em;
+    }
+
+    .hero-kicker {
+        display: inline-block;
+        padding: 0.38rem 0.72rem;
+        border: 1px solid rgba(92, 225, 214, 0.28);
+        border-radius: 999px;
+        background: rgba(92, 225, 214, 0.08);
+        color: #72e8dc;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .hero-title {
+        margin: 1rem 0 0.65rem;
+        color: #f3f6ff;
+        font-size: clamp(2.5rem, 5vw, 4.1rem);
+        font-weight: 750;
+        letter-spacing: -0.065em;
+        line-height: 1.02;
+    }
+
+    .hero-title span {
+        background: linear-gradient(95deg, #5ce1d6 5%, #78aaff 90%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero-copy {
+        max-width: 590px;
+        color: #b6c4df;
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    .hero-meta {
+        margin-top: 1.15rem;
+        color: #8194b7;
+        font-size: 0.72rem;
+        font-weight: 650;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+    }
+
+    .model-card {
+        margin-top: 0.2rem;
+        padding: 1.35rem 1.45rem;
+        border: 1px solid rgba(133, 163, 216, 0.22);
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(28, 45, 77, 0.96), rgba(17, 30, 54, 0.96));
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+    }
+
+    .model-card-label {
+        color: #91a5c9;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .model-card-value {
+        margin: 0.55rem 0 0.25rem;
+        color: #f3f6ff;
+        font-size: 1.45rem;
+        font-weight: 720;
+    }
+
+    .model-card-copy {
+        color: #aab9d3;
+        font-size: 0.88rem;
+        line-height: 1.55;
+    }
+
+    [data-testid="stTextArea"] textarea {
+        min-height: 180px;
+        border: 1px solid rgba(133, 163, 216, 0.28);
+        border-radius: 12px;
+        background: #0e1a31;
+        color: #f3f6ff;
+        line-height: 1.65;
+    }
+
+    [data-testid="stTextArea"] textarea:focus {
+        border-color: #5ce1d6;
+        box-shadow: 0 0 0 1px #5ce1d6;
+    }
+
+    .stButton > button {
+        min-height: 2.6rem;
+        border: 1px solid rgba(133, 163, 216, 0.25);
+        border-radius: 10px;
+        background: #1b2b49;
+        color: #e8f0ff;
+        font-weight: 650;
+        transition: filter 120ms ease, transform 120ms ease;
+    }
+
+    .stButton > button:hover {
+        border-color: rgba(92, 225, 214, 0.55);
+        background: #23395e;
+        color: #f3f6ff;
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+    }
+
+    [data-testid="stForm"] {
+        padding: 1.2rem 1.3rem;
+        border: 1px solid rgba(133, 163, 216, 0.2);
+        border-radius: 16px;
+        background: rgba(17, 30, 54, 0.76);
+    }
+
+    [data-testid="stFormSubmitButton"] button {
+        min-height: 2.8rem;
+        border: 1px solid rgba(92, 225, 214, 0.55);
+        border-radius: 10px;
+        background: linear-gradient(100deg, #38b8b2, #468cdb);
+        color: #071526;
+        font-weight: 750;
+        transition: filter 120ms ease, transform 120ms ease;
+    }
+
+    [data-testid="stFormSubmitButton"] button:hover {
+        border-color: #83f0e5;
+        color: #071526;
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+    }
+
+    [data-testid="stMetric"] {
+        padding: 1rem 1.1rem;
+        border: 1px solid rgba(133, 163, 216, 0.2);
+        border-radius: 14px;
+        background: rgba(20, 35, 62, 0.82);
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #aab9d3;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #f3f6ff;
+    }
+
+    [data-testid="stProgress"] > div {
+        background: #1b2b49;
+    }
+
+    [data-testid="stProgress"] [data-testid="stProgressBar"] {
+        background: linear-gradient(90deg, #42c8bd, #6ea8ff);
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 12px;
+    }
+
+    hr {
+        border-color: rgba(133, 163, 216, 0.18);
+    }
+
+    @media (max-width: 700px) {
+        .block-container {
+            padding-top: 1.4rem;
+        }
+
+        .hero-title {
+            font-size: 2.65rem;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -472,11 +677,38 @@ It is a binary classifier with no neutral class, trained on English text.
 # =============================================================================
 # Main page
 # =============================================================================
-st.title("🎬 Movie Review Sentiment Analyzer")
-st.write(
-    "Type a movie review, slang and sarcasm welcome, and the model will predict "
-    "whether it's positive or negative."
-)
+hero_copy, model_context = st.columns([1.45, 1], gap="large", vertical_alignment="center")
+with hero_copy:
+    st.markdown(
+        """
+        <div class="hero-kicker">Movie review intelligence</div>
+        <div class="hero-title">Read the feeling<br><span>behind the review.</span></div>
+        <div class="hero-copy">
+            Explore how a movie review lands. Slang, sarcasm and mixed opinions
+            are welcome—get a sentiment prediction with confidence scores.
+        </div>
+        <div class="hero-meta">DistilBERT&nbsp;&nbsp;·&nbsp;&nbsp;IMDB + slang fine-tuning&nbsp;&nbsp;·&nbsp;&nbsp;English</div>
+        """,
+        unsafe_allow_html=True,
+    )
+with model_context:
+    st.markdown(
+        """
+        <div class="model-card">
+            <div class="model-card-label">Built for more than movie clichés</div>
+            <div class="model-card-value">89.2% IMDB accuracy</div>
+            <div class="model-card-copy">
+                Fine-tuned on slang-heavy reviews while retaining strong
+                performance on standard IMDB samples. Low-confidence results
+                are flagged as uncertain.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+st.markdown("### Analyse a review")
+st.caption("Write your own review or choose an example from the sidebar to get started.")
 
 try:
     classifier = load_model()
@@ -507,11 +739,11 @@ with st.form("review_form", clear_on_submit=False):
     st.text_area(
         "Your review",
         key="review",
-        height=160,
+        height=180,
         max_chars=MAX_CHARS,
-        placeholder="e.g. The cinematography was bussin but the plot was mid",
+        placeholder="What did you think of the film? Try a review with slang, mixed feelings or a little sarcasm...",
     )
-    submitted = st.form_submit_button("Analyse sentiment", type="primary")
+    submitted = st.form_submit_button("Analyse review  →", type="primary", use_container_width=True)
 
 remaining = limiter.remaining(client_key, RATE_LIMIT_PER_CLIENT, RATE_LIMIT_WINDOW)
 st.caption(f"Analyses remaining this minute: {remaining}/{RATE_LIMIT_PER_CLIENT}")
