@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/hero.png" alt="Movie review sentiment analyzer" width="100%">
+  <img src="images/sent.png" alt="Movie review sentiment analyzer" width="100%">
 </p>
 
 # Sentiment Analysis of Movie Reviews (with Slang)
@@ -92,7 +92,7 @@ sentiment-analysis-imdb/
 │   └── slang_reviews.csv                          Fine-tuning dataset (341 labelled reviews)
 ├── images/
 │   ├── confusion_matrices.png                     Before/after confusion matrix heatmaps
-│   └── hero.png                                   README banner
+│   └── sent.png                                   README hero banner
 ├── notebooks/
 │   ├── sentiment_analysis.ipynb                   Stage 1: baseline evaluation on IMDB
 │   └── imdb_sentiment_analysis_fine_tuned.ipynb   Stage 2: fine-tuning, Hub upload, before/after evaluation
